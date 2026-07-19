@@ -124,4 +124,17 @@ export const projects = [
     route: 'comment-reply',
     component: CommentReplyComponent,
   },
+  {
+    title: 'Filtering experience',
+    shortdDescription:
+      'A data table filtering experience designed and built for a design engineering trial.',
+    description: `A filtering experience I designed and built for a design engineering trial. Filter, sort, and explore a data table with a polished interaction model.`,
+    date: 'July 19th, 2026',
+    videoSrc:
+      'https://srthf9hgxhyzoa7c.public.blob.vercel-storage.com/Videos/Filtering%20Experience%20Preview%20Comp.mp4',
+    placeholder:
+      'https://srthf9hgxhyzoa7c.public.blob.vercel-storage.com/Images/Filtering%20experience%20preview.webp',
+    externalUrl: 'https://design-eng-challenge-livid.vercel.app/',
+    mediaAspectClass: 'aspect-[1472/840]',
+  },
 ];

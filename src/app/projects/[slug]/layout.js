@@ -33,6 +33,20 @@ export default async function ProjectLayout(props) {
               <nav className='flex flex-col gap-1 pt-2'>
                 {tempProjects.length > 0 ? (
                   tempProjects.map((project, index) => {
+                    if (project.externalUrl) {
+                      return (
+                        <a
+                          href={project.externalUrl}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          key={index}
+                          className='no-underline! text-gray-300 hover:text-white'
+                        >
+                          {project.title}
+                        </a>
+                      );
+                    }
+
                     return (
                       <Link
                         prefetch={true}
@@ -45,9 +59,7 @@ export default async function ProjectLayout(props) {
                     );
                   })
                 ) : (
-                  <p key={index} className='text-gray-300'>
-                    No other projects found
-                  </p>
+                  <p className='text-gray-300'>No other projects found</p>
                 )}
               </nav>
             </div>

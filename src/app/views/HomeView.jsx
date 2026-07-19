@@ -43,19 +43,31 @@ function HomeView() {
                     {project.date}
                   </p>
 
-                  <Link
-                    prefetch={true}
-                    href={'/projects/' + project.route}
-                    className='btn'
-                  >
-                    Interactive implementation
-                  </Link>
+                  {project.externalUrl ? (
+                    <a
+                      href={project.externalUrl}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='btn'
+                    >
+                      Interactive implementation
+                    </a>
+                  ) : (
+                    <Link
+                      prefetch={true}
+                      href={'/projects/' + project.route}
+                      className='btn'
+                    >
+                      Interactive implementation
+                    </Link>
+                  )}
                 </div>
               </div>
 
               <ProjectMedia
                 placeholder={project.placeholder}
                 videoSrc={project.videoSrc}
+                aspectClass={project.mediaAspectClass}
               />
             </div>
           ))}
@@ -66,7 +78,11 @@ function HomeView() {
   );
 }
 
-function ProjectMedia({ placeholder, videoSrc }) {
+function ProjectMedia({
+  placeholder,
+  videoSrc,
+  aspectClass = 'aspect-[16/9] md:aspect-[16/12]',
+}) {
   const [isLoaded, setIsLoaded] = useState(false);
   const { ref, inView } = useInView({
     triggerOnce: true,
@@ -74,10 +90,7 @@ function ProjectMedia({ placeholder, videoSrc }) {
   });
 
   return (
-    <div
-      ref={ref}
-      className='relative aspect-[16/9] overflow-hidden md:aspect-[16/12]'
-    >
+    <div ref={ref} className={`relative overflow-hidden ${aspectClass}`}>
       <Image
         src={placeholder}
         fill
@@ -88,7 +101,7 @@ function ProjectMedia({ placeholder, videoSrc }) {
 
       {inView && (
         <video
-          className='aspect-[16/9] h-auto w-full rounded-md object-cover md:aspect-[16/12]'
+          className={`h-auto w-full rounded-md object-cover ${aspectClass}`}
           muted
           autoPlay
           loop
